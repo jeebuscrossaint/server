@@ -73,6 +73,16 @@ latex.{$LAB_DOMAIN} {
 	reverse_proxy overleaf:80
 }
 
+claude.{$LAB_DOMAIN} {
+	# Claude chat page from the Claude relay, which runs on the host itself (not in Docker, see
+	# github.com/jeebuscrossaint/claude-institute-of-technology relay/). It listens on the Docker host address
+	# (its web-addr setting: 172.17.0.1:8788), and Caddy adds the relay's secret, so the page needs no login.
+	reverse_proxy host.docker.internal:8788 {
+		header_up Authorization "Bearer {$RELAY_TOKEN}"
+		flush_interval -1
+	}
+}
+
 stats.{$LAB_DOMAIN} {
 	reverse_proxy beszel:8090
 }

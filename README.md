@@ -62,6 +62,7 @@ links, goes through Tailscale Funnel, which only lets downloads through).
 | `draw.lab` | ExcaliDash: Excalidraw that keeps all your drawings |
 | `share.lab` | Gokapi: upload a file, send anyone the link (public via Tailscale Funnel) |
 | `term.lab` | Nexterm: terminal on the server, with tabs, split panes and files |
+| `claude.lab` | Claude chat, run by the Claude relay on the server (not a container: see the Caddyfile) |
 
 Also running, with no page of its own: a **Tor Snowflake proxy** (`stacks/snowflake`)
 that helps people in censored countries reach Tor.

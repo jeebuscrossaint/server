@@ -14,10 +14,13 @@ services:
       TRANSMUTE_PASSWORD: ${TRANSMUTE_PASSWORD}
       READECK_PASSWORD: ${READECK_PASSWORD}
       NEXTERM_PASSWORD: ${NEXTERM_PASSWORD}
+      RELAY_TOKEN: ${RELAY_TOKEN:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./pages:/srv/pages:ro
       - ./data:/data
+    extra_hosts: # claude.lab: the Claude relay runs on the host
+      - host.docker.internal:host-gateway
     networks: [proxy]
 
 networks:
